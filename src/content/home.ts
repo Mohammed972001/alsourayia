@@ -1,6 +1,8 @@
 // Home page copy (spec 002, round 3 from the user's picks on 2026-11-12). Plain buyer guidance and
 // owner-confirmed facts only; no invented numbers. Kept short on purpose (user: «مش كلام كتير»).
 
+import { site } from "./site";
+
 export const home = {
   // Approved by the user on 2026-11-03 (planned for 2026-11-08 on the old site).
   seoTitle: "موكيت ومفروشات السريع | موكيت وباركيه وربل - حراج بن قاسم",
@@ -123,7 +125,7 @@ export const home = {
     },
     {
       q: "كم تكلفة التوصيل؟",
-      a: "تكلفة التوصيل حسب مكانك، ونكتبها لك في عرض السعر قبل أن تعتمد الطلب.",
+      a: `التوصيل ${site.deliveryText}، ونكتب تكلفته في عرض السعر قبل أن تعتمد الطلب.`,
     },
     {
       q: "هل يمكن إرجاع الطلب؟",

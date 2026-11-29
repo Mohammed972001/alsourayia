@@ -4,6 +4,7 @@ import { FaqList } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { getProduct, products } from "@/content/products";
+import { site } from "@/content/site";
 import { breadcrumbNode, faqNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
 
 const title = "اسعار الموكيت والباركيه في الرياض - سعر المتر لكل صنف | موكيت ومفروشات السريع";
@@ -37,7 +38,7 @@ const faq = [
     q: "كم سعر متر الربل؟",
     a: `ربل الجيم يبدأ من ${from("rabal-gem")} ريالًا للمتر المربع، وربل الحمامات ضد الانزلاق من ${from("non-slip-rubber")}.`,
   },
-  { q: "كم تكلفة التوصيل؟", a: "تكلفة التوصيل حسب مكانك، ونكتبها لك في عرض السعر قبل أن تعتمد الطلب." },
+  { q: "كم تكلفة التوصيل؟", a: `التوصيل ${site.deliveryText}، ونكتب تكلفته في عرض السعر قبل أن تعتمد الطلب.` },
   {
     q: "هل يمكن إرجاع الطلب؟",
     a: "لا يوجد إرجاع بعد اعتماد الطلب. لذلك المعاينة والقياس مجانًا في الرياض والعينة مجانية، لتتأكد من اللون والخامة قبل أن تطلب.",
