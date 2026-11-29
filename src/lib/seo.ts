@@ -113,6 +113,12 @@ export function productNode(p: Product) {
       price: p.priceFrom,
       priceSpecification: { "@type": "UnitPriceSpecification", price: p.priceFrom, priceCurrency: "SAR", unitCode: "MTK", unitText: "متر مربع" },
       availability: "https://schema.org/InStock",
+      // The page's delivery row says the same: from this rate inside Riyadh, elsewhere by location.
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: site.deliveryFrom, currency: "SAR" },
+        shippingDestination: { "@type": "DefinedRegion", addressCountry: site.country },
+      },
       seller: { "@id": STORE_ID },
       // The owner's terms (2026-11-21): no returns. Delivery is priced by location, so there is no rate to state
       // in shippingDetails.

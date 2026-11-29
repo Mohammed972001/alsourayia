@@ -105,6 +105,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                   <dd>{f.value}</dd>
                 </div>
               ))}
+              <div>
+                <dt>التوصيل</dt>
+                <dd>{site.deliveryText}</dd>
+              </div>
             </dl>
             <div className="pdp-hero__actions" data-reveal>
               <a className="btn btn--primary btn--lg" href={whatsappHref(p.name)} data-wa>

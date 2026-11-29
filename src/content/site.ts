@@ -42,6 +42,13 @@ export const site = {
   /** Owner-confirmed promises (2026-10-19). */
   services: ["معاينة وقياس مجانًا", "عينة مجانية قبل الطلب", "توريد وتركيب", "توريد لكل مدن المملكة"],
   areaServedText: "المعاينة والتركيب في الرياض، والتوريد لكل مدن المملكة",
+  /**
+   * Delivery (the user, 2026-11-29): from 100 SAR inside Riyadh, elsewhere by location. Google's shipping data
+   * takes one rate per country (regions only in the US, Australia and Japan), so the product data carries this
+   * starting rate for SA and the page says the rest.
+   */
+  deliveryFrom: 100,
+  deliveryText: "داخل الرياض يبدأ من 100 ريال، وخارج الرياض حسب المكان",
   about:
     "موكيت ومفروشات السريع محل أرضيات في حراج بن قاسم بالرياض: موكيت مساجد ومكاتب ومنازل، وباركيه خشب وSPC ومشمع باركيه، وفينيل طبي، وربل جيم وحمامات، وفوم وبازل، وعشب صناعي. معاينة وقياس مجانًا، وعينة قبل الطلب، وتوريد وتركيب، وتوريد لكل مدن المملكة.",
 } as const;
