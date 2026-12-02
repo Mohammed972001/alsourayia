@@ -53,7 +53,8 @@ function secure(response: Response, url: URL): Response {
   out.headers.set("X-Content-Type-Options", "nosniff");
   out.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   out.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-  if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/media/")) {
+  // Only a found file is cached for good: a 404 for a chunk requested mid-deploy must not stick in browsers for a year.
+  if (response.ok && (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/media/"))) {
     out.headers.set("Cache-Control", "public, max-age=31536000, immutable");
   }
   if (url.hostname === CANONICAL_HOST) {
