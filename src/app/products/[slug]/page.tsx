@@ -61,7 +61,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
     ...(p.works ? [{ id: "works", label: "على الطبيعة" }] : []),
     { id: "kinds", label: "الأنواع" },
     ...(p.samples ? [{ id: "samples", label: "العينات" }] : []),
-    { id: "rooms", label: "الأماكن" },
+    ...(p.rooms.length ? [{ id: "rooms", label: "الأماكن" }] : []),
     { id: "guide", label: "الكمية" },
     { id: "care", label: "العناية" },
     { id: "steps", label: "طريقة الطلب" },
@@ -241,6 +241,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             </section>
           )}
 
+          {p.rooms.length > 0 && (
           <section id="rooms" className="pdp-block" aria-labelledby="rooms-title-p">
             <h2 id="rooms-title-p" className="pdp-block__title" data-reveal>
               أين يناسب؟
@@ -259,6 +260,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               })}
             </ul>
           </section>
+          )}
 
           <section id="guide" className="pdp-block pdp-block--panel" aria-labelledby="guide-title">
             <h2 id="guide-title" className="pdp-block__title" data-reveal>

@@ -5,10 +5,9 @@ const CANONICAL_HOST = "www.mokeet-elsuarye.com";
 const REDIRECT_HOSTS = new Set(["mokeet-elsuarye.com"]);
 
 // Retired URLs -> where their visitors and links belong (301). Old category pages that held one product
-// were merged into it on 2026-10-18; four products left the range on 2026-11-11 (spec 002).
+// were merged into it on 2026-10-18; four products left the range on 2026-11-11 (spec 002); horse rubber came back on 2026-12-03, so its URL is live again.
 const REDIRECTS: Record<string, string> = {
   "/products/vinyl-mosque": "/products/mosque-carpets",
-  "/products/horse-rubber": "/products/category/rubber-flooring",
   "/products/office-flooring": "/products/office-carpet",
   "/products/turky-mshager": "/products/mokite",
   "/products/category/rabal-gem": "/products/category/rubber-flooring",

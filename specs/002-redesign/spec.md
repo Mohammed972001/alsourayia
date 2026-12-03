@@ -11,6 +11,8 @@ the same work exactly.
 Product range confirmed the same day: mosque carpet, office carpet, home carpet, wood parquet, SPC parquet,
 parquet-look vinyl rolls, medical vinyl, gym rubber, bathroom rubber, foam and puzzle floors, artificial grass.
 Removed: mosque vinyl, horse rubber (not sold), Turkish patterned carpet, the duplicate «أرضيات مكاتب» guide page.
+2026-12-03: horse rubber is back at /products/horse-rubber on the user's request, with the owner's size, thickness,
+price and photos as published on the same establishment's Funun site (fununfloors.com).
 
 ## User stories
 
