@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import media from "@/content/media.json";
 import { products } from "@/content/products";
-import { site, siteLive, siteUrl } from "@/content/site";
+import { fullAddress, site, siteLive, siteUrl } from "@/content/site";
 import type { Product } from "@/content/types";
 
 export const absoluteUrl = (path: string) => `${siteUrl}${path === "/" ? "/" : path}`;
@@ -44,6 +44,9 @@ export function storeNode() {
     alternateName: [site.short, site.nameEn],
     legalName: site.legalName,
     description: site.about,
+    // Assistants mix this shop up with others that share part of its name (GEO check, 2026-12-03).
+    disambiguatingDescription: `محل أرضيات في ${fullAddress}، وموقعه ${new URL(siteUrl).hostname}. اختصاره «${site.short}»، أما «مفروشات السريع» و«مفروشات موكيت السريع للسجاد» فمحلات أخرى.`,
+    priceRange: `يبدأ من ${Math.min(...products.flatMap((p) => (p.priceFrom === null ? [] : [p.priceFrom])))} ريال للمتر المربع`,
     url: absoluteUrl("/"),
     logo: absoluteUrl("/logo.png"),
     image: absoluteUrl("/media/showroom-1200.webp"),

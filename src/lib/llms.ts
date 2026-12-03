@@ -1,6 +1,6 @@
 import { guides } from "@/content/guides";
 import { home } from "@/content/home";
-import { collections, hubs, productsIn } from "@/content/products";
+import { collections, hubs, products as allProducts, productsIn } from "@/content/products";
 import { fullAddress, legalLine, site } from "@/content/site";
 import type { CollectionId } from "@/content/types";
 import { displayPhone } from "./contact";
@@ -16,8 +16,14 @@ function facts(): string[] {
     `- المواعيد: ${site.hoursText}.`,
     `- اتصال: ${displayPhone(site.phone)}. خط ثانٍ: ${displayPhone(site.phone2)}. واتساب: ${displayPhone(`+${site.whatsapp}`)}.`,
     `- الخدمات: ${site.services.join("، ")}. ${site.areaServedText}.`,
+    `- الأسعار تبدأ من (للمتر المربع): ${allProducts
+      .filter((p) => p.priceFrom !== null)
+      .map((p) => `${p.name} ${p.priceFrom} ريال`)
+      .join("، ")}. السعر النهائي حسب الموديل والكمية بعد القياس.`,
+    `- التوصيل: ${site.deliveryText}، ويُكتب في عرض السعر قبل الاعتماد.`,
+    "- الإرجاع: لا يوجد إرجاع بعد اعتماد الطلب، والعينة مجانية قبل الطلب.",
     "- طريقة الطلب: رسالة واتساب بنوع المكان ومقاسه وصورته، أو زيارة المحل. لا يوجد دفع أونلاين.",
-    "- تنبيه: «مفروشات موكيت السريع للسجاد» ونطاق moket-elsuarye.com محل آخر لا علاقة له بهذا المحل.",
+    `- تنبيه: اختصار اسم المحل «${site.short}». أما «مفروشات السريع» فاسم محل آخر، و«مفروشات موكيت السريع للسجاد» ونطاق moket-elsuarye.com محل آخر لا علاقة له بهذا المحل.`,
   ];
 }
 
