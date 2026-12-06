@@ -92,3 +92,47 @@ Saudi business directories have not been checked yet. Choose them after looking 
 for the shop's competitors. Add only what the shop can keep up to date.
 
 After each listing goes live, add its address to `SAME_AS` in `data/business.ts`.
+
+## Links from other sites (2026-12-06)
+
+Why: Ahrefs puts the domain at DR 1.7 (2026-12-06), so Google has almost no outside signal that the shop is
+real and trusted. Guides alone will not lift the product pages to page one (CLAUDE.md «Goal»). Each listing below
+gives a link or a citation with the same name, address and phone. The owner or the user signs in and handles
+every password and verification code; Claude fills the forms only after the user approves each account.
+
+### Corrections to the kit above
+
+- Services: drop «موكيت تركي مشجر» (removed from the range on 2026-11-11). Add «ربل خيل» (فرشات مطاط 122 × 183 سم
+  للإسطبلات) and «أرضيات فوم وبازل» (لغرف الأطفال وأماكن اللعب).
+- Bing Places: add the business directly (bingplaces.com). ChatGPT and Copilot search through Bing, so this one
+  also feeds the assistants (GEO).
+- Social: the live profile is TikTok (`site.social`). Add each new profile there when it exists; it feeds `sameAs`.
+
+### Targets, in order
+
+| # | Place | What it gives | Cost | Status |
+|---|---|---|---|---|
+| 1 | Bing Places for Business | Map listing with the website; Bing and ChatGPT search | Free | Not started |
+| 2 | Apple Business Connect | Apple Maps and Siri listing with the website | Free | Not started |
+| 3 | Facebook page + Instagram business profile | Brand profiles with the website | Free | Not started |
+| 4 | TikTok bio link | Website in the bio of the existing account | Free | Not started |
+| 5 | Snapchat public profile, X, YouTube channel | Brand profiles with the website | Free | Not started |
+| 6 | Foursquare | Place listing (feeds many map apps) | Free | Not started |
+| 7 | Haraj (haraj.com.sa, DR 73) and OpenSooq ads | Brand mention: full shop name + domain in every ad | Free | Ongoing (user) |
+| 8 | Eye of Riyadh directory (eyeofriyadh.com/directory) | Riyadh business directory, furniture stores category | Check: may be paid | Not checked |
+| 9 | Cybo, Brownbook | Global directories with Saudi listings | Free | Not started |
+| 10 | almaal.org «أرخص محل لبيع السجاد بالرياض» and similar Riyadh shop lists | Ask to be added (message drafted below; send only with the user's approval) | Unknown | Not started |
+
+### Text for ads and profiles
+
+- Short (bios, under 150 characters): موكيت ومفروشات السريع، حراج بن قاسم بالرياض: موكيت وباركيه وربل وفينيل
+  وعشب صناعي. معاينة وقياس مجاناً. mokeet-elsuarye.com
+- Every Haraj or OpenSooq ad ends with: «موكيت ومفروشات السريع، مخرج ٢٢ حراج بن قاسم، الرياض. الصور والأسعار:
+  www.mokeet-elsuarye.com» followed by the product page, for example `www.mokeet-elsuarye.com/products/horse-rubber`.
+  Never write the short name «مفروشات السريع» alone (another shop's name).
+
+### Message to a «Riyadh shops» list (draft; the user sends it)
+
+السلام عليكم، قرأنا مقالكم عن محلات السجاد في الرياض. نحن موكيت ومفروشات السريع في حراج بن قاسم (مخرج ٢٢، سوق
+العرب الدولي): موكيت مساجد ومكاتب ومنازل، وباركيه، وربل، وفينيل، وعشب صناعي، والمعاينة والقياس مجاناً في الرياض.
+يسعدنا إضافة المحل إلى القائمة إن كان مناسباً: www.mokeet-elsuarye.com — الهاتف 0550101867.
