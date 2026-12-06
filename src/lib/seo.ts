@@ -121,10 +121,15 @@ export function productNode(p: Product) {
         "@type": "OfferShippingDetails",
         shippingRate: { "@type": "MonetaryAmount", value: site.deliveryFrom, currency: "SAR" },
         shippingDestination: { "@type": "DefinedRegion", addressCountry: site.country },
+        // The owner via the user (2026-12-04): delivery takes one to three days.
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 0, unitCode: "DAY" },
+          transitTime: { "@type": "QuantitativeValue", minValue: 1, maxValue: 3, unitCode: "DAY" },
+        },
       },
       seller: { "@id": STORE_ID },
-      // The owner's terms (2026-11-21): no returns. Delivery is priced by location, so there is no rate to state
-      // in shippingDetails.
+      // The owner's terms (2026-11-21): no returns.
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
         applicableCountry: "SA",

@@ -10,7 +10,7 @@ import { whatsappHref } from "@/lib/contact";
 import { breadcrumbNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
 import { CinemaCycle } from "./Cinema";
 
-const title = "من نحن | موكيت ومفروشات السريع في حراج بن قاسم بالرياض";
+const title = "عن موكيت ومفروشات السريع: محل أرضيات في حراج بن قاسم بالرياض";
 const description =
   "موكيت ومفروشات السريع محل أرضيات في حراج بن قاسم بالرياض، تابع لمؤسسة فنون العاديات لديكورات والارضيات العالميه: ماذا نبيع، وكيف تطلب، وما نقدمه مع كل طلب.";
 
