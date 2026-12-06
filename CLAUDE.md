@@ -5,6 +5,20 @@
 Arabic (RTL) site of a flooring shop in Haraj bin Qasim, Riyadh («مؤسسة فنون العاديات لديكورات والارضيات العالميه»).
 Repo `Mohammed972001/alsourayia`. Never use another client's photos or text; never `vercel deploy` from the Khali repo.
 
+## Goal: Google page one for every product (the user, 2026-12-06)
+
+Every product page must reach Google's first page (top 10) in Saudi Arabia for its main term (`keyword` in
+`src/content/products.ts`). This is the yardstick for every SEO, content and GEO change on this site.
+
+- One target URL per product term; guides and hubs support it and link to it, never compete for its term.
+- Every product keeps at least three live guides in `src/content/guides.ts` whose `productIds` include it.
+  Fill the product with the fewest guides first.
+- Track each product's position in `docs/seo-clusters.md` («Goal: page one for every product»). Read Search
+  Console every two weeks; a product stuck past page three for eight weeks gets a fresh plan (title, content,
+  links), not just more of the same.
+- A change that drops a product's position gets reverted (seo-ledger measure). The constitution still wins:
+  facts only from the owner, no copying from the sister sites, no page for an unconfirmed product.
+
 ## Status (keep current)
 
 - 2026-11-11 — Spec 002 (`specs/002-redesign/`): full redesign on the house design system of the sister build
