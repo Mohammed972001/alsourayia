@@ -1,4 +1,9 @@
 import { fullAddress, site } from "./site";
+import { bathFoamGuides } from "./guides-extra/bath-foam";
+import { carpetGuides } from "./guides-extra/carpets";
+import { grassMedicalGuides } from "./guides-extra/grass-medical";
+import { horseGymGuides } from "./guides-extra/horse-gym";
+import { parquetVinylGuides } from "./guides-extra/parquet-vinyl";
 
 // Buyer guides (spec 001 T037). Facts only from the product pages and hubs: no price, warranty,
 // lifespan or thickness unless the owner confirmed it (constitution I).
@@ -26,7 +31,7 @@ export interface Guide {
     updatedAt: string;
 }
 
-const allGuides: Guide[] = [
+const baseGuides: Guide[] = [
     {
         slug: 'spc-vs-vinyl-parquet',
         title: 'الفرق بين باركيه SPC ومشمع الباركيه',
@@ -344,7 +349,7 @@ const allGuides: Guide[] = [
             },
             {
                 question: 'ما الألوان المتوفرة؟',
-                answer: 'المتوفر أبيض وأزرق فاتح وأخضر. اطلب عينة مجانية وضعها في المكان قبل الطلب.',
+                answer: 'في المحل عينات بدرجات الأزرق والرمادي والأخضر وغيرها. اطلب عينة مجانية وضعها في المكان قبل الطلب.',
             },
             {
                 question: 'كيف أحصل على عرض سعر؟',
@@ -2364,6 +2369,16 @@ const allGuides: Guide[] = [
         whatsappMessage: 'أريد فينيل طبي لمنشأة وأحتاج عرض سعر',
         updatedAt: '2026-12-06',
     },
+];
+
+// Product guides written on 2026-12-06 for the page-one goal (CLAUDE.md «Goal»), one file per product group.
+const allGuides: Guide[] = [
+    ...baseGuides,
+    ...horseGymGuides,
+    ...bathFoamGuides,
+    ...grassMedicalGuides,
+    ...carpetGuides,
+    ...parquetVinylGuides,
 ];
 
 export const guides = allGuides.filter((guide) => !guide.draft);

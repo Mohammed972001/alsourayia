@@ -11,7 +11,7 @@ Every product page must reach Google's first page (top 10) in Saudi Arabia for i
 `src/content/products.ts`). This is the yardstick for every SEO, content and GEO change on this site.
 
 - One target URL per product term; guides and hubs support it and link to it, never compete for its term.
-- Every product keeps at least three live guides in `src/content/guides.ts` whose `productIds` include it.
+- Every product keeps at least eight live guides (`src/content/guides.ts` and `src/content/guides-extra/`) whose `productIds` include it, and the count keeps growing (the user, 2026-12-06, rejected three as far too few).
   Fill the product with the fewest guides first.
 - Track each product's position in `docs/seo-clusters.md` («Goal: page one for every product»). Read Search
   Console every two weeks; a product stuck past page three for eight weeks gets a fresh plan (title, content,

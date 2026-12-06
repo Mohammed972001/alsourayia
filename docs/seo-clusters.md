@@ -40,19 +40,19 @@ impressions needs it, and sending unknown URLs to a list page is a soft 404. Unk
 Every product page must reach Google's first page (top 10) in Saudi Arabia for its main term. The rule and how
 to work it are in `CLAUDE.md` («Goal»). Positions below: Search Console, 2026-09-01 to 2026-12-05, closest
 query to the main term on the product page (most have only a handful of impressions). Guides: live guides whose
-`productIds` include the product, after commit «content(guides): six product guides».
+`productIds` include the product, after the 2026-12-06 batches (80 guides in all).
 
 | Product page | Main term | Position now | Guides | Next step |
 |---|---|---|---|---|
-| `/products/mosque-carpets` | موكيت مساجد | 54 (موكيت مسجد), 73.9 (فرش مصلى) | 6 | Price-led title from 2026-12-06; measure 12-20 |
-| `/products/office-carpet` | موكيت مكاتب | 84.5 (موكيت مكاتب), 73 (موكيت مكتبي) | 5 | Price-led title; tiles-count guide |
-| `/products/mokite` | موكيت ارضيات | 75 (موكيت ارضيات), 81.7 (موكيت) | 10 | Price-led title; enough guides |
-| `/products/parket` | باركيه ارضيات | 63 (باركيه خشب سعر المتر), 75.3 (اسعار الباركية) | 4 | Price-led title; measure 12-20 |
-| `/products/water-resistant-carpet` | باركيه ضد الماء | 76 (باركيه مطابخ) | 7 | Enough guides; watch the title |
-| `/products/vinyl-roll` | مشمع باركيه | 49 (مشمع باركيه) | 9 | Closest to page one; price-led title |
-| `/products/hospital-flooring` | فينيل طبي | 71.7 (فينيل طبي) | 3 | Homogeneous vs heterogeneous guide |
-| `/products/rabal-gem` | ربل جيم | 66 (ارضية ربل) | 3 | Home gym guide |
-| `/products/non-slip-rubber` | ربل حمامات | no data | 3 | Non-slip bathroom guide |
-| `/products/foam-flooring` | فوم ارضيات للاطفال | no data | 3 | Price in title and data from 12-06 |
-| `/products/horse-rubber` | ربل خيل | 60 (ربل مطاط) | 1 | Stable guide; needs two more |
-| `/products/artificial-grass` | عشب صناعي | no data | 3 | Natural vs artificial guide |
+| `/products/mosque-carpets` | موكيت مساجد | 54 (موكيت مسجد), 73.9 (فرش مصلى) | 10 | Price-led title from 2026-12-06; measure 12-20 |
+| `/products/office-carpet` | موكيت مكاتب | 84.5 (موكيت مكاتب), 73 (موكيت مكتبي) | 8 | Price-led title; tiles-count guide |
+| `/products/mokite` | موكيت ارضيات | 75 (موكيت ارضيات), 81.7 (موكيت) | 14 | Price-led title; enough guides |
+| `/products/parket` | باركيه ارضيات | 63 (باركيه خشب سعر المتر), 75.3 (اسعار الباركية) | 9 | Price-led title; measure 12-20 |
+| `/products/water-resistant-carpet` | باركيه ضد الماء | 76 (باركيه مطابخ) | 14 | Enough guides; watch the title |
+| `/products/vinyl-roll` | مشمع باركيه | 49 (مشمع باركيه) | 13 | Closest to page one; price-led title |
+| `/products/hospital-flooring` | فينيل طبي | 71.7 (فينيل طبي) | 8 | Homogeneous vs heterogeneous guide |
+| `/products/rabal-gem` | ربل جيم | 66 (ارضية ربل) | 10 | Home gym guide |
+| `/products/non-slip-rubber` | ربل حمامات | no data | 12 | Non-slip bathroom guide |
+| `/products/foam-flooring` | فوم ارضيات للاطفال | no data | 9 | Price in title and data from 12-06 |
+| `/products/horse-rubber` | ربل خيل | 60 (ربل مطاط) | 8 | Eight guides from 12-06 |
+| `/products/artificial-grass` | عشب صناعي | no data | 9 | Natural vs artificial guide |
