@@ -125,7 +125,7 @@ every password and verification code; Claude fills the forms only after the user
 | 10 | almaal.org «أرخص محل لبيع السجاد بالرياض» and similar Riyadh shop lists | Ask to be added (message drafted below; send only with the user's approval) | Unknown | Not started |
 | 11 | Blue Pages (bluepages.com.sa, DR 34), «سجاد وموكيت في الرياض» (91 listed) | Directory listing with the website | Check: «أضف إعلان» may be paid | Not started |
 | 12 | Buildeey (buildeey.com, DR 30), carpet-rug/riyadh and wood-flooring/riyadh | Directory listing with the website | «أضف عملك الآن», account needed | Not started |
-| 13 | «Best carpet shops in Riyadh» articles: bayut.sa blog (DR 57), albawaba.com (DR 74), alriyadhcity.com (4.6), alriyadh-city.com parquet list (15), first.entazer.com (4.5) | Ask to be added (same message) | Unknown | Not started |
+| 13 | «Best carpet shops in Riyadh» articles: bayut.sa blog (DR 57), albawaba.com (DR 74), alriyadhcity.com (4.6), alriyadh-city.com parquet list (15), first.entazer.com (4.5) | Ask to be added (same message) | Unknown | 2026-12-10: emailed alriyadhcity.com, albawaba (contact@) and entazer (ads contact) from the user's Gmail; bayut.sa has a contact form only (it lists «محلات موكيت السريع (درة السجاد)», another shop); alriyadh-city.com has no email (social only, lists «السريع للأرضيات والمفارش», another shop). Check replies around 2026-12-17 |
 
 ### Check on 2026-12-10
 
