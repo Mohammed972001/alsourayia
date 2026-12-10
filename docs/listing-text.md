@@ -123,6 +123,23 @@ every password and verification code; Claude fills the forms only after the user
 | 8 | Eye of Riyadh directory (eyeofriyadh.com/directory) | Riyadh business directory, furniture stores category | Check: may be paid | Not checked |
 | 9 | Cybo, Brownbook | Global directories with Saudi listings | Free | Not started |
 | 10 | almaal.org «أرخص محل لبيع السجاد بالرياض» and similar Riyadh shop lists | Ask to be added (message drafted below; send only with the user's approval) | Unknown | Not started |
+| 11 | Blue Pages (bluepages.com.sa, DR 34), «سجاد وموكيت في الرياض» (91 listed) | Directory listing with the website | Check: «أضف إعلان» may be paid | Not started |
+| 12 | Buildeey (buildeey.com, DR 30), carpet-rug/riyadh and wood-flooring/riyadh | Directory listing with the website | «أضف عملك الآن», account needed | Not started |
+| 13 | «Best carpet shops in Riyadh» articles: bayut.sa blog (DR 57), albawaba.com (DR 74), alriyadhcity.com (4.6), alriyadh-city.com parquet list (15), first.entazer.com (4.5) | Ask to be added (same message) | Unknown | Not started |
+
+### Check on 2026-12-10
+
+- Ahrefs DR: the site is now 8.0 (1.7 on 2026-12-06). The shops that ChatGPT names in our answers sit at
+  0–3 (rukn-alasfour 1.9, tiraznajd 2.2, elparquet 1.5, moket-elsuarye.com 2.7); alsourayia.com 18 and
+  alghomlas.sa 20 are the strong ones.
+- Bing (feeds ChatGPT and Copilot) already shows the site in its top 10 for «موكيت مساجد» (2), «موكيت للمساجد»
+  (1), «موكيت مكاتب» (4), «افضل موكيت في الرياض» (4) and «باركيه ضد المايه» (5). Google is the gap.
+- Google had found 11 of the 57 guides from 2026-12-06 by 2026-12-10 (1 indexed). Internal links are fine
+  (home → `/guides` → all 80; every product page lists its guides), so the wait is crawl demand for a young,
+  thinly linked domain. More outside links and mentions are the lever now, not more pages.
+- Name clash: AI answers mix this shop with «مفروشات موكيت السريع للسجاد» (moket-elsuarye.com, 0546465316) and
+  «مفروشات السريع التجارية». Every listing and ad must carry the full name, «مخرج ٢٢ حراج بن قاسم» and 0550101867.
+- Do not buy links or join link networks; a penalty would cost more than the links give.
 
 ### Text for ads and profiles
 
