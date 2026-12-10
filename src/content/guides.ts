@@ -27,6 +27,8 @@ export interface Guide {
     productIds: string[];
     hubHref: string;
     hubLabel: string;
+    /** A page on the establishment's other site, فنون العاديات, which owns the rubber, foam and stable pages (2026-12-10). */
+    sister?: { lead: string; label: string; href: string };
     whatsappMessage: string;
     updatedAt: string;
 }
@@ -194,7 +196,12 @@ const baseGuides: Guide[] = [
         hubHref: '/products/category/rubber-flooring',
         hubLabel: 'كل أنواع ارضيات المطاط في الرياض',
         whatsappMessage: 'أريد المساعدة في الاختيار بين ربل جيم رول وبلاط مطاط لصالتي',
-        updatedAt: '2026-11-12',
+        sister: {
+            lead: 'للربل والفوم وفرش الإسطبلات، تصفّح موقع فنون العاديات من نفس مؤسستنا:',
+            label: 'الأرضيات المطاطية والربل',
+            href: 'https://www.fununfloors.com/categories/rubber-flooring',
+        },
+        updatedAt: '2026-12-10',
     },
     {
         slug: 'how-to-choose-mosque-carpet',
@@ -1254,7 +1261,12 @@ const baseGuides: Guide[] = [
         hubHref: '/products/foam-flooring',
         hubLabel: 'أرضيات فوم وبازل للأطفال في الرياض',
         whatsappMessage: 'أريد أرضية لغرفة أطفال',
-        updatedAt: '2026-11-29',
+        sister: {
+            lead: 'للربل والفوم وفرش الإسطبلات، تصفّح موقع فنون العاديات من نفس مؤسستنا:',
+            label: 'أرضيات الفوم للأطفال',
+            href: 'https://www.fununfloors.com/categories/foam-flooring',
+        },
+        updatedAt: '2026-12-10',
     },
     {
         slug: 'carpet-cleaning',
@@ -1960,7 +1972,12 @@ const baseGuides: Guide[] = [
         hubHref: '/products/horse-rubber',
         hubLabel: 'ربل خيل للإسطبلات في الرياض',
         whatsappMessage: 'أريد ربل خيل لإسطبل وأحتاج عرض سعر',
-        updatedAt: '2026-12-06',
+        sister: {
+            lead: 'للربل والفوم وفرش الإسطبلات، تصفّح موقع فنون العاديات من نفس مؤسستنا:',
+            label: 'فرش الإسطبلات وربل الخيل',
+            href: 'https://www.fununfloors.com/categories/stable-flooring',
+        },
+        updatedAt: '2026-12-10',
     },
     {
         slug: 'home-gym-flooring',
@@ -2048,7 +2065,12 @@ const baseGuides: Guide[] = [
         hubHref: '/products/rabal-gem',
         hubLabel: 'ربل جيم وارضيات مطاطية للجيم في الرياض',
         whatsappMessage: 'أريد أرضية لجيم منزلي وأحتاج عرض سعر',
-        updatedAt: '2026-12-06',
+        sister: {
+            lead: 'للربل والفوم وفرش الإسطبلات، تصفّح موقع فنون العاديات من نفس مؤسستنا:',
+            label: 'أرضيات الجيم المطاطية',
+            href: 'https://www.fununfloors.com/categories/gym-flooring',
+        },
+        updatedAt: '2026-12-10',
     },
     {
         slug: 'non-slip-bathroom-flooring',
@@ -2134,7 +2156,12 @@ const baseGuides: Guide[] = [
         hubHref: '/products/non-slip-rubber',
         hubLabel: 'ربل حمامات ضد الانزلاق في الرياض',
         whatsappMessage: 'أريد أرضية حمام ضد الانزلاق وأحتاج عرض سعر',
-        updatedAt: '2026-12-06',
+        sister: {
+            lead: 'للربل والفوم وفرش الإسطبلات، تصفّح موقع فنون العاديات من نفس مؤسستنا:',
+            label: 'دعسات الحمام المانعة للانزلاق',
+            href: 'https://www.fununfloors.com/products/anti-slip-bathroom-roll',
+        },
+        updatedAt: '2026-12-10',
     },
     {
         slug: 'artificial-vs-natural-grass',

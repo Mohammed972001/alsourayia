@@ -103,6 +103,14 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
             <Icon name="arrow" size={16} />
           </Link>
         </p>
+        {g.sister && (
+          <p className="guide-body__hub" data-reveal>
+            {g.sister.lead}{" "}
+            <a href={g.sister.href} className="text-link">
+              {g.sister.label}
+            </a>
+          </p>
+        )}
       </div>
 
       <section className="section section--sand guide-related" aria-labelledby="g-related">
