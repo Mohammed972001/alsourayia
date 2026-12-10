@@ -28,7 +28,8 @@ const REDIRECTS: Record<string, string> = {
 const CSP = [
   "default-src 'self'",
   // Next's static export inlines its bootstrap payload; the Google tag and TikTok pixel load from their hosts.
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://analytics.tiktok.com https://*.tiktok.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com",
+  // Cloudflare injects its Web Analytics beacon on the zone: the script comes from static.cloudflareinsights.com.
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://analytics.tiktok.com https://*.tiktok.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https:",
   "font-src 'self'",
@@ -39,7 +40,9 @@ const CSP = [
   "form-action 'self'",
 ].join("; ");
 
-// Next's client asks for `__next.<a>.<b>.__PAGE__.txt`; a static export writes `__next.<a>/<b>/__PAGE__.txt`.
+// Next's client asks for `__next.<a>.<b>.__PAGE__.txt`. A static export built on Windows writes
+// `__next.<a>/<b>/__PAGE__.txt`; a Linux build keeps the flat name, so both are tried (on 2026-12-10 a site built in CI
+// answered 404 to every page segment prefetch).
 const SEGMENT_PREFETCH = /\/__next\.([^/]+)\.__PAGE__\.txt$/;
 
 interface Env {
@@ -81,8 +84,12 @@ const worker = {
     }
     const segment = SEGMENT_PREFETCH.exec(url.pathname);
     if (segment) {
-      const assetPath = url.pathname.slice(0, segment.index) + `/__next.${segment[1].replaceAll(".", "/").replaceAll("$", "%24")}/__PAGE__.txt`;
-      return secure(await env.ASSETS.fetch(new Request(new URL(assetPath, url), request)), url);
+      const nested = url.pathname.slice(0, segment.index) + `/__next.${segment[1].replaceAll(".", "/").replaceAll("$", "%24")}/__PAGE__.txt`;
+      const found = await env.ASSETS.fetch(new Request(new URL(nested, url), request));
+      if (found.status !== 404) return secure(found, url);
+      await found.body?.cancel();
+      const flat = url.pathname.replaceAll("$", "%24");
+      return secure(await env.ASSETS.fetch(new Request(new URL(flat, url), request)), url);
     }
     return secure(await env.ASSETS.fetch(request), url);
   },
