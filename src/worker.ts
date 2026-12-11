@@ -23,6 +23,26 @@ const REDIRECTS: Record<string, string> = {
   "/products/category/turkish-carpet": "/products/mokite",
   "/products/category/hospital-flooring": "/products/hospital-flooring",
   "/service-areas": "/contact",
+  // Catalogue files renamed on 2026-12-11, when the supplier names came off them.
+  ...Object.fromEntries(
+    Object.entries({
+      "keyone-altas-cloudy": "carpet-tiles-altas-cloudy",
+      "keyone-avento": "carpet-tiles-avento",
+      "keyone-laminate": "laminate-flooring-8mm",
+      "keyone-lume-forest": "carpet-tiles-lume-forest",
+      "keyone-nylon": "carpet-tiles-nylon",
+      "keyone-sfl": "eva-foam-floor-tiles",
+      "keyone-smooth": "carpet-tiles-smooth",
+      "keyone-spc": "spc-flooring-5mm",
+      "keyone-spring": "carpet-tiles-spring",
+      "keyone-vienna": "carpet-tiles-vienna",
+      "keyone-vinexa-lvt": "lvt-vinyl-tiles-vinexa",
+      "keyone-wpc": "wpc-wall-cladding-decking",
+      "loomflor-aurora": "carpet-tiles-aurora",
+      "loomflor-euro": "carpet-tiles-euro",
+      "loomflor-velora": "carpet-tiles-velora",
+    }).map(([from, to]) => [`/catalogs/${from}-v1.pdf`, `/catalogs/${to}-v1.pdf`]),
+  ),
 };
 
 const CSP = [
@@ -59,6 +79,8 @@ function secure(response: Response, url: URL): Response {
   if (response.ok && (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/media/"))) {
     out.headers.set("Cache-Control", "public, max-age=31536000, immutable");
   }
+  // The sister site publishes the same catalogues under its own name: the PDFs stay out of search, the page ranks.
+  if (url.pathname.startsWith("/catalogs/") && url.pathname.endsWith(".pdf")) out.headers.set("X-Robots-Tag", "noindex");
   if (url.hostname === CANONICAL_HOST) {
     out.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   } else {

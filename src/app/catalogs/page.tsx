@@ -7,7 +7,7 @@ import { whatsappHref } from "@/lib/contact";
 import { breadcrumbNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
 
 const title = "كتالوجات الأرضيات والموكيت | موكيت ومفروشات السريع";
-const description = "كتالوجات موكيت المربعات والفينيل الطبي وأرضيات SPC واللامينيت من موكيت ومفروشات السريع، للعرض والتحميل. اختر التصميم وأرسل لنا اسمه لنرسل عرض السعر.";
+const description = "كتالوجات موكيت المربعات وسجاد المساجد والفينيل وباركيه SPC واللامينيت وتكسيات الجدران من موكيت ومفروشات السريع، للعرض والتحميل. أرسل لنا اسم التصميم لنرسل عرض السعر.";
 
 export const metadata = pageMetadata({ title, description, path: "/catalogs", image: "office-swatch-01" });
 
@@ -16,7 +16,7 @@ const trail = [
   { name: "الكتالوجات", path: "/catalogs" },
 ];
 
-/** The suppliers' catalogues the owner asked to publish (2026-11-03), unchanged apart from smaller covers. */
+/** The catalogues the owner asked to publish, under this shop's name since 2026-12-11 (see content/catalogs.ts). */
 export default function CatalogsPage() {
   return (
     <>
