@@ -46,7 +46,7 @@ marker and the second-number pages (parquet, rubber, medical) keep working. Re-v
 every deploy that touches pages.
 Amended 2026-12-13 (user): a visitor from a TikTok ad answers two questions (area, district) before WhatsApp opens
 (`src/components/LeadQuestions.tsx`). The tap that opens the questions is not a contact; the send tap is, and it also
-fires TikTok `SubmitForm`. Call taps and visitors from Google or search are unchanged.
+fires TikTok `Lead`. Call taps and visitors from Google or search are unchanged.
 
 ### VII. Verify the real output
 Done means: build passes, the built pages were crawled locally (200, one H1, canonical, valid JSON-LD, no sideways

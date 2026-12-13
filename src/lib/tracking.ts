@@ -3,7 +3,7 @@
  * (src/components/Motion.tsx) handles every WhatsApp and call link:
  * - GA4 event `contact_click` (method, link_url, page_path, ad_source),
  * - the Google Ads conversion for that action,
- * - the TikTok pixel event `Contact` (plus `SubmitForm` when the visitor wrote an area: LeadQuestions, QuantityCalc),
+ * - the TikTok pixel event `Contact` (plus `Lead` when the visitor wrote an area: LeadQuestions, QuantityCalc),
  * - and the WhatsApp text rewritten to say what the visitor looked at and where they came from
  *   («… في إعلانكم على جوجل / تيك توك / موقعكم»), with the second line on the parquet, rubber and medical pages.
  * Visitors from a TikTok ad answer two questions first (LEAD_QUESTIONS_EVENT below); GA4 gets
@@ -104,8 +104,9 @@ function rewriteWhatsApp(link: HTMLAnchorElement, source: string | null): string
 
 function track(kind: ContactKind, meta: Record<string, unknown>, answered: boolean): void {
   window.ttq?.track("Contact", { content_type: "product", content_id: meta.page_path, contact_method: kind });
-  // The visitor wrote the area and the district (LeadQuestions) or a measured size (QuantityCalc).
-  if (answered) window.ttq?.track("SubmitForm", { content_type: "product", content_id: meta.page_path });
+  // The visitor wrote the area and the district (LeadQuestions) or a measured size (QuantityCalc). `Lead` is the
+  // current name of the old `SubmitForm` event: the pixel renames SubmitForm to Lead before sending.
+  if (answered) window.ttq?.track("Lead", { content_type: "product", content_id: meta.page_path });
   if (typeof window.gtag !== "function") return;
   window.gtag("event", "contact_click", { method: kind, ...meta });
   window.gtag("event", "conversion", { send_to: `${ADS_ID}/${ADS_LABELS[kind]}` });
