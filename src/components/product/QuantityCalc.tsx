@@ -110,6 +110,7 @@ export function QuantityCalc({ product, whatsapp, tiles = false }: { product: st
           href={href}
           aria-disabled={!ready}
           data-keep-text
+          data-lead-ready
           onClick={(e) => {
             if (!ready) {
               e.preventDefault();

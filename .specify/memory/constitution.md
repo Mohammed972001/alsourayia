@@ -44,6 +44,9 @@ widens the page sideways.
 WhatsApp and call taps fire `contact_click` + the Ads conversion through the delegated tracker; the ad-source
 marker and the second-number pages (parquet, rubber, medical) keep working. Re-verified on the live site after
 every deploy that touches pages.
+Amended 2026-12-13 (user): a visitor from a TikTok ad answers two questions (area, district) before WhatsApp opens
+(`src/components/LeadQuestions.tsx`). The tap that opens the questions is not a contact; the send tap is, and it also
+fires TikTok `SubmitForm`. Call taps and visitors from Google or search are unchanged.
 
 ### VII. Verify the real output
 Done means: build passes, the built pages were crawled locally (200, one H1, canonical, valid JSON-LD, no sideways
@@ -68,4 +71,4 @@ commits and docs in English; owner-facing reports in Egyptian Arabic. Commits en
 This constitution overrides other guidance for this repo. Amendments are dated and need the owner's agreement when
 they touch facts, brand or budget.
 
-**Version**: 2.0.0 | **Ratified**: 2026-10-27 | **Last Amended**: 2026-11-11 (redesign, spec 002)
+**Version**: 2.1.0 | **Ratified**: 2026-10-27 | **Last Amended**: 2026-12-13 (questions before WhatsApp for TikTok ad visitors)

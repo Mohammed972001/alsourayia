@@ -3,9 +3,11 @@
  * (src/components/Motion.tsx) handles every WhatsApp and call link:
  * - GA4 event `contact_click` (method, link_url, page_path, ad_source),
  * - the Google Ads conversion for that action,
- * - the TikTok pixel event `Contact`,
+ * - the TikTok pixel event `Contact` (plus `SubmitForm` when the visitor wrote an area: LeadQuestions, QuantityCalc),
  * - and the WhatsApp text rewritten to say what the visitor looked at and where they came from
  *   («… في إعلانكم على جوجل / تيك توك / موقعكم»), with the second line on the parquet, rubber and medical pages.
+ * Visitors from a TikTok ad answer two questions first (LEAD_QUESTIONS_EVENT below); GA4 gets
+ * `lead_questions_open` and `lead_questions_done` for that step.
  * The tags themselves load only on the live build (src/components/Tags.tsx).
  */
 import { whatsappNumberFor } from "./contact";
@@ -46,35 +48,64 @@ export function adSource(): string | null {
 /** Where the visitor saw us, in the words the shop reads in WhatsApp (owner, 2026-10-20). */
 const WHERE: Record<string, string> = { google: "إعلانكم على جوجل", tiktok: "إعلانكم على تيك توك" };
 
-function whatsappMessage(original: string, source: string | null, keepText: boolean): string {
+/**
+ * Visitors from a TikTok ad answer two questions (area, district) before WhatsApp opens
+ * (src/components/LeadQuestions.tsx; owner feedback 2026-12-13: many TikTok contacts sent the ready-made
+ * message and went silent). Their first WhatsApp tap fires this window event instead of opening the chat and
+ * is not counted as a contact; the link inside the questions is.
+ */
+export const LEAD_QUESTIONS_EVENT = "lead-questions";
+export type LeadQuestionsDetail = { href: string; keepText: boolean };
+
+function canAskLeadQuestions(): boolean {
+  return typeof HTMLDialogElement === "function" && document.querySelector("dialog[data-lead-questions]") !== null;
+}
+
+function whatsappMessage(original: string, source: string | null, keepText: boolean, details = ""): string {
   const where = (source && WHERE[source]) || "موقعكم";
+  const more = details ? `\n${details}` : "";
   // A link marked data-keep-text (the quantity calculator) already says what is asked; only the source is added.
-  if (keepText && original) return `${original} — عبر ${where}`;
+  if (keepText && original) return `${original} — عبر ${where}${more}`;
   const onProduct = window.location.pathname.startsWith("/products/");
   const product = onProduct ? document.querySelector("h1")?.textContent?.trim() : "";
   const wantsSample = original.includes("عينة");
   const want = wantsSample ? "طلب عينة مجانية" : product ? "الاستفسار" : "الاستفسار عن منتجاتكم";
-  return product ? `السلام عليكم، شاهدت «${product}» في ${where} وأريد ${want}.` : `السلام عليكم، شاهدت ${where} وأريد ${want}.`;
+  return `${product ? `السلام عليكم، شاهدت «${product}» في ${where} وأريد ${want}.` : `السلام عليكم، شاهدت ${where} وأريد ${want}.`}${more}`;
 }
 
-/** Rewrites the message (and the number on second-line pages); returns the chat URL without the text. */
-function rewriteWhatsApp(link: HTMLAnchorElement, source: string | null): string {
+/**
+ * The chat URL for this visitor: the message says what they looked at and where they came from (plus the
+ * answers from LeadQuestions, when given), and second-line pages get the second number. `chat` is the same
+ * URL without the text.
+ */
+export function whatsappUrl(href: string, source: string | null, keepText: boolean, details = ""): { url: string; chat: string } {
   try {
-    const url = new URL(link.href);
+    const url = new URL(href);
     if (url.hostname === "wa.me") url.pathname = `/${whatsappNumberFor(window.location.pathname)}`;
     const original = url.searchParams.get("text") ?? "";
     url.searchParams.delete("text");
     // encodeURIComponent, not searchParams.set: WhatsApp shows a "+" from form encoding as a plus sign.
     const rest = url.searchParams.toString();
-    link.href = `${url.origin}${url.pathname}?${rest ? `${rest}&` : ""}text=${encodeURIComponent(whatsappMessage(original, source, link.hasAttribute("data-keep-text")))}`;
-    return `${url.origin}${url.pathname}`;
+    const chat = `${url.origin}${url.pathname}`;
+    return { url: `${chat}?${rest ? `${rest}&` : ""}text=${encodeURIComponent(whatsappMessage(original, source, keepText, details))}`, chat };
   } catch {
-    return link.href;
+    return { url: href, chat: href };
   }
 }
 
-function track(kind: ContactKind, meta: Record<string, unknown>): void {
+/** Rewrites the message (and the number on second-line pages); returns the chat URL without the text. */
+function rewriteWhatsApp(link: HTMLAnchorElement, source: string | null): string {
+  // The link inside LeadQuestions is already built by whatsappUrl; only the chat URL is needed for the report.
+  if (link.hasAttribute("data-lead-details")) return link.href.split("?")[0];
+  const { url, chat } = whatsappUrl(link.href, source, link.hasAttribute("data-keep-text"));
+  link.href = url;
+  return chat;
+}
+
+function track(kind: ContactKind, meta: Record<string, unknown>, answered: boolean): void {
   window.ttq?.track("Contact", { content_type: "product", content_id: meta.page_path, contact_method: kind });
+  // The visitor wrote the area and the district (LeadQuestions) or a measured size (QuantityCalc).
+  if (answered) window.ttq?.track("SubmitForm", { content_type: "product", content_id: meta.page_path });
   if (typeof window.gtag !== "function") return;
   window.gtag("event", "contact_click", { method: kind, ...meta });
   window.gtag("event", "conversion", { send_to: `${ADS_ID}/${ADS_LABELS[kind]}` });
@@ -89,7 +120,20 @@ export function onContactClick(event: MouseEvent, source: string | null): void {
   if (href.startsWith("tel:")) kind = "call";
   else if (href.includes("wa.me/") || href.includes("api.whatsapp.com")) kind = "whatsapp";
   if (!kind) return;
+  // A waiting button (the calculator or the questions before they are filled in) is not a contact.
+  if (link.getAttribute("aria-disabled") === "true") return;
+  const page = window.location.pathname;
+  const answered = link.hasAttribute("data-lead-details");
+  const measured = link.hasAttribute("data-lead-ready");
+  if (kind === "whatsapp" && source === "tiktok" && !answered && !measured && canAskLeadQuestions()) {
+    event.preventDefault();
+    const detail: LeadQuestionsDetail = { href: link.href, keepText: link.hasAttribute("data-keep-text") };
+    window.dispatchEvent(new CustomEvent(LEAD_QUESTIONS_EVENT, { detail }));
+    window.gtag?.("event", "lead_questions_open", { page_path: page, ad_source: source });
+    return;
+  }
   // GA4 keeps only 100 characters of link_url, so WhatsApp reports the chat number without the text.
   const linkUrl = kind === "whatsapp" ? rewriteWhatsApp(link, source) : href;
-  track(kind, { link_url: linkUrl, page_path: window.location.pathname, ...(source ? { ad_source: source } : {}) });
+  if (answered) window.gtag?.("event", "lead_questions_done", { page_path: page, ...(source ? { ad_source: source } : {}) });
+  track(kind, { link_url: linkUrl, page_path: page, ...(source ? { ad_source: source } : {}) }, answered || measured);
 }

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Lalezar } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { LeadQuestions } from "@/components/LeadQuestions";
 import { MobileBar } from "@/components/MobileBar";
 import { Motion } from "@/components/Motion";
 import { Tags } from "@/components/Tags";
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <MobileBar />
+        <LeadQuestions />
         <Motion />
         <Tags />
       </body>
