@@ -38,21 +38,25 @@ impressions needs it, and sending unknown URLs to a list page is a soft 404. Unk
 ## Goal: page one for every product (the user, 2026-12-06)
 
 Every product page must reach Google's first page (top 10) in Saudi Arabia for its main term. The rule and how
-to work it are in `CLAUDE.md` («Goal»). Positions below: Search Console, 2026-09-01 to 2026-12-05, closest
-query to the main term on the product page (most have only a handful of impressions). Guides: live guides whose
-`productIds` include the product, after the 2026-12-06 batches (80 guides in all).
+to work it are in `CLAUDE.md` («Goal»). «Before»: Search Console, 2026-09-01 to 2026-12-05. «Now»: 2026-12-06 to
+2026-12-18, read on 2026-12-20. Both show the closest query to the main term on the product page, with its
+impressions in brackets for «Now». Guides: live guides whose `productIds` include the product (80 in all).
 
-| Product page | Main term | Position now | Guides | Next step |
-|---|---|---|---|---|
-| `/products/mosque-carpets` | موكيت مساجد | 54 (موكيت مسجد), 73.9 (فرش مصلى) | 10 | Price-led title from 2026-12-06; measure 12-20 |
-| `/products/office-carpet` | موكيت مكاتب | 84.5 (موكيت مكاتب), 73 (موكيت مكتبي) | 8 | Price-led title; tiles-count guide |
-| `/products/mokite` | موكيت ارضيات | 75 (موكيت ارضيات), 81.7 (موكيت) | 14 | Price-led title; enough guides |
-| `/products/parket` | باركيه ارضيات | 63 (باركيه خشب سعر المتر), 75.3 (اسعار الباركية) | 9 | Price-led title; measure 12-20 |
-| `/products/water-resistant-carpet` | باركيه ضد الماء | 76 (باركيه مطابخ) | 14 | Enough guides; watch the title |
-| `/products/vinyl-roll` | مشمع باركيه | 49 (مشمع باركيه) | 13 | Closest to page one; price-led title |
-| `/products/hospital-flooring` | فينيل طبي | 71.7 (فينيل طبي) | 8 | Homogeneous vs heterogeneous guide |
-| `/products/rabal-gem` | ربل جيم | 66 (ارضية ربل) | 10 | Home gym guide |
-| `/products/non-slip-rubber` | ربل حمامات | no data | 12 | Non-slip bathroom guide |
-| `/products/foam-flooring` | فوم ارضيات للاطفال | no data | 9 | Price in title and data from 12-06 |
-| `/products/horse-rubber` | ربل خيل | 60 (ربل مطاط) | 8 | Eight guides from 12-06 |
-| `/products/artificial-grass` | عشب صناعي | no data | 9 | Natural vs artificial guide |
+| Product page | Main term | Before | Now | Guides | Next step |
+|---|---|---|---|---|---|
+| `/products/mosque-carpets` | موكيت مساجد | 54 (موكيت مسجد), 73.9 (فرش مصلى) | 27.5 (موكيت مساجد, 2), 78 (فرش مسجد, 2) | 10 | Hold; read again 2027-01-03 |
+| `/products/office-carpet` | موكيت مكاتب | 84.5 (موكيت مكاتب), 73 (موكيت مكتبي) | 48.5 (موكيت مكاتب مربعات, 2), 70.7 (موكيت مكتبي, 3) | 8 | Hold; read again 2027-01-03 |
+| `/products/mokite` | موكيت ارضيات | 75 (موكيت ارضيات), 81.7 (موكيت) | no named query; the home page shows for موكيت ارضيات at 68 (2) | 14 | Page impressions 17 → 2: watch first |
+| `/products/parket` | باركيه ارضيات | 63 (باركيه خشب سعر المتر), 75.3 (اسعار الباركية) | 73.5 (باركيه خشب, 2) | 9 | Page impressions 19 → 5 while the parquet hub went 0 → 19: watch for the hub taking its terms |
+| `/products/water-resistant-carpet` | باركيه ضد الماء | 76 (باركيه مطابخ) | 74 (باركيه ضد الماء, 1) | 14 | Hold |
+| `/products/vinyl-roll` | مشمع باركيه | 49 (مشمع باركيه) | no data; the page average of 6.8 includes generic queries (صور، صوره), not the term | 13 | Hold |
+| `/products/hospital-flooring` | فينيل طبي | 71.7 (فينيل طبي) | 43.7 (فينيل مستشفيات, 3) | 8 | Hold |
+| `/products/rabal-gem` | ربل جيم | 66 (ارضية ربل) | 64 (ارضيات ربل, 1) | 10 | Hold |
+| `/products/non-slip-rubber` | ربل حمامات | no data | no data | 12 | No impressions yet |
+| `/products/foam-flooring` | فوم ارضيات للاطفال | no data | 70 (فوم ارضيات, 1), 66 (ارضيات اطفال, 1) | 9 | First impressions; hold |
+| `/products/horse-rubber` | ربل خيل | 60 (ربل مطاط) | no data | 8 | No impressions yet |
+| `/products/artificial-grass` | عشب صناعي | no data | 70 (عشب صناعي رول, 1) | 9 | First impressions; hold |
+
+Reading of 2026-12-20: no product is on page one, and one to three impressions per query prove no trend either way.
+«Hold» means no title, content or link change until the guides are crawled (46 of 103 URLs indexed on
+2026-12-18) and Google's January 2027 core update has finished.
