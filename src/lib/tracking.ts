@@ -5,7 +5,7 @@
  * - the Google Ads conversion for that action,
  * - the TikTok pixel event `Contact` (plus `Lead` when the visitor wrote an area: LeadQuestions, QuantityCalc),
  * - and the WhatsApp text rewritten to say what the visitor looked at and where they came from
- *   («… في إعلانكم على جوجل / تيك توك / موقعكم»), with the second line on the parquet, rubber and medical pages.
+ *   («… في إعلانكم على جوجل / تيك توك / موقعكم», or «موقعكم بعد ترشيح شات جي بي تي»), with the second line on the parquet, rubber and medical pages.
  * Visitors from a TikTok ad answer two questions first (LEAD_QUESTIONS_EVENT below); GA4 gets
  * `lead_questions_open` and `lead_questions_done` for that step.
  * The tags themselves load only on the live build (src/components/Tags.tsx).
@@ -29,7 +29,7 @@ declare global {
 
 const AD_SOURCE_KEY = "ad_source";
 
-/** Which paid click brought this visit, remembered for the browser session. */
+/** Which ad, or ChatGPT (it adds utm_source=chatgpt.com to its links), brought this visit; remembered for the browser session. */
 export function adSource(): string | null {
   try {
     const params = new URLSearchParams(window.location.search);
@@ -38,6 +38,7 @@ export function adSource(): string | null {
     else if (params.get("utm_source") === "google" && params.get("utm_medium") === "cpc") source = "google";
     else if (params.has("ttclid")) source = "tiktok";
     else if (params.get("utm_source") === "tiktok" && params.get("utm_medium") === "cpc") source = "tiktok";
+    else if (params.get("utm_source") === "chatgpt.com" || document.referrer.startsWith("https://chatgpt.com/")) source = "chatgpt";
     if (source) sessionStorage.setItem(AD_SOURCE_KEY, source);
     return source ?? sessionStorage.getItem(AD_SOURCE_KEY);
   } catch {
@@ -46,7 +47,7 @@ export function adSource(): string | null {
 }
 
 /** Where the visitor saw us, in the words the shop reads in WhatsApp (owner, 2026-10-20). */
-const WHERE: Record<string, string> = { google: "إعلانكم على جوجل", tiktok: "إعلانكم على تيك توك" };
+const WHERE: Record<string, string> = { google: "إعلانكم على جوجل", tiktok: "إعلانكم على تيك توك", chatgpt: "موقعكم بعد ترشيح شات جي بي تي" };
 
 /**
  * Visitors from a TikTok ad answer two questions (area, district) before WhatsApp opens
