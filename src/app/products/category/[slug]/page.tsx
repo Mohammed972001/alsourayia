@@ -9,7 +9,8 @@ import { PageHero } from "@/components/PageHero";
 import { ProductCard } from "@/components/ProductCard";
 import { guidesForHub } from "@/content/guides";
 import { collections, hubs, productsIn } from "@/content/products";
-import { whatsappHref } from "@/lib/contact";
+import { site } from "@/content/site";
+import { displayPhone, whatsappHref } from "@/lib/contact";
 import { absoluteUrl, breadcrumbNode, faqNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
 
 // The two category hubs that keep their live URLs (/products/category/parquet, /products/category/rubber-flooring).
@@ -49,7 +50,7 @@ export default async function HubPage({ params }: PageProps<"/products/category/
   return (
     <>
       <JsonLd data={graph(webPageNode(path, hub.seoTitle, hub.seoDescription, "CollectionPage"), breadcrumbNode(trail), itemList, faqNode(hub.faq))} />
-      <PageHero trail={trail} eyebrow="مقارنة وأنواع" title={hub.h1} lead={hub.summary} images={photos} compact>
+      <PageHero trail={trail} eyebrow="مقارنة وأنواع" title={hub.h1} lead={`${hub.summary} للطلب من ${site.name}: ${displayPhone(site.phone)}.`} images={photos} compact>
         <a className="btn btn--primary" href={whatsappHref(collections[hub.collection].name)} data-wa>
           <Icon name="whatsapp" size={20} />
           <span>اطلب معاينة مجانية</span>
