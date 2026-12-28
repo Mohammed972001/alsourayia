@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { home } from "@/content/home";
-import { site } from "@/content/site";
+import { shopLine, site } from "@/content/site";
 import { whatsappHref } from "@/lib/contact";
 import { Icon } from "../Icon";
 import { InstalmentBadge } from "../InstalmentBadge";
@@ -59,6 +59,7 @@ export function HeroFloat() {
               <li key={s}>{s}</li>
             ))}
           </ul>
+          <p className="hm-hero__shop">{shopLine()}</p>
         </div>
       </div>
       <span className="hm-note hm-hero__note">{h.imageNote}</span>
