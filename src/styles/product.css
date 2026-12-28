@@ -71,6 +71,15 @@
   font-size: var(--size-lg);
 }
 
+/* The shop's name, number and establishment under the opening answer. */
+.pdp-hero__shop {
+  max-width: 36rem;
+  margin-top: var(--space-3);
+  color: var(--text-teal);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
 .pdp-hero__facts {
   margin-top: var(--space-6);
 }
