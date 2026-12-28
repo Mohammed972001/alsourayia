@@ -6,6 +6,8 @@ type Props = {
   eyebrow: string;
   title: string;
   lead: string;
+  /** A short plain line under the lead, such as the shop's name, number and establishment. */
+  note?: string;
   images?: [string, string];
   /** A smaller title for long, search-shaped headings (the hubs), so the buttons stay on the first screen. */
   compact?: boolean;
@@ -14,7 +16,7 @@ type Props = {
 };
 
 /** Inner-page hero: the title on a sand band, and two photos laid side by side like floor tiles. */
-export function PageHero({ trail, eyebrow, title, lead, images, compact = false, children }: Props) {
+export function PageHero({ trail, eyebrow, title, lead, note, images, compact = false, children }: Props) {
   return (
     <section className={`page-hero${images ? " page-hero--media" : ""}${compact ? " page-hero--compact" : ""}`} aria-labelledby="page-title">
       <div className="container page-hero__inner">
@@ -29,6 +31,11 @@ export function PageHero({ trail, eyebrow, title, lead, images, compact = false,
           <p className="page-hero__lead" data-reveal>
             {lead}
           </p>
+          {note && (
+            <p className="page-hero__note" data-reveal>
+              {note}
+            </p>
+          )}
           {children && (
             <div className="page-hero__actions" data-reveal>
               {children}

@@ -46,6 +46,15 @@
   font-size: var(--size-lg);
 }
 
+/* The shop's name, number and establishment under the lead. */
+.page-hero__note {
+  max-width: 40rem;
+  margin-top: var(--space-3);
+  color: var(--text-teal);
+  font-size: var(--size-sm);
+  font-weight: 600;
+}
+
 .page-hero__media {
   display: grid;
   grid-template-columns: 1.6fr 1fr;

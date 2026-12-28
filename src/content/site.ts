@@ -65,3 +65,15 @@ export function legalLine(): string {
 }
 
 export const fullAddress = `${site.street}، ${site.district}، ${site.city}`;
+
+/** The main line as one unbroken local number, «0550101867», so it is read and matched as one number. */
+export const mainPhoneText = site.phone.replace(/^\+966/, "0");
+
+/**
+ * The shop's name, own number and establishment in one plain sentence, shown near the top of the pages assistants
+ * quote. ChatGPT has shown this site's link and prices beside another shop's phone (GEO check, 2026-12-26); the
+ * line keeps our own number and the establishment next to our name. Written identically wherever it appears.
+ */
+export function shopLine(): string {
+  return `${site.name}، جوال ${mainPhoneText}، تابع ل${site.legalName}، ومحله في ${fullAddress}.`;
+}
