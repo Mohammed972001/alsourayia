@@ -45,7 +45,7 @@ export function storeNode() {
     legalName: site.legalName,
     description: site.about,
     // Assistants mix this shop up with others that share part of its name (GEO check, 2026-12-03).
-    disambiguatingDescription: `محل أرضيات في ${fullAddress}، وموقعه ${new URL(siteUrl).hostname}. اختصاره «${site.short}»، أما «مفروشات السريع» فاسم محل آخر.`,
+    disambiguatingDescription: `محل أرضيات في ${fullAddress}، وموقعه ${new URL(siteUrl).hostname}. اختصاره «${site.short}»، أما «مفروشات السريع» و«مفروشات موكيت السريع للسجاد» فمحلات أخرى.`,
     priceRange: `يبدأ من ${Math.min(...products.flatMap((p) => (p.priceFrom === null ? [] : [p.priceFrom])))} ريال للمتر المربع`,
     url: absoluteUrl("/"),
     logo: absoluteUrl("/logo.png"),
