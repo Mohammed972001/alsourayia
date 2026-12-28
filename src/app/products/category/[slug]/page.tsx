@@ -49,7 +49,7 @@ export default async function HubPage({ params }: PageProps<"/products/category/
   const photos: [string, string] = [items[0].images[0], (items[1] ?? items[0]).images[0]];
   return (
     <>
-      <JsonLd data={graph(webPageNode(path, hub.seoTitle, hub.seoDescription, "CollectionPage"), breadcrumbNode(trail), itemList, faqNode(hub.faq))} />
+      <JsonLd data={graph(webPageNode(path, hub.seoTitle, hub.seoDescription, "CollectionPage"), breadcrumbNode(trail), itemList, faqNode([...(hub.answers?.items ?? []), ...hub.faq]))} />
       <PageHero trail={trail} eyebrow="مقارنة وأنواع" title={hub.h1} lead={hub.summary} note={shopLine()} images={photos} compact>
         <a className="btn btn--primary" href={whatsappHref(collections[hub.collection].name)} data-wa>
           <Icon name="whatsapp" size={20} />
@@ -60,6 +60,17 @@ export default async function HubPage({ params }: PageProps<"/products/category/
           <span>اطلب عينة مجانية</span>
         </a>
       </PageHero>
+
+      {hub.answers && (
+        <section className="section qa-section" aria-labelledby="hub-answers-title">
+          <div className="container qa-section__inner">
+            <h2 id="hub-answers-title" className="blk-title" data-reveal>
+              {hub.answers.title}
+            </h2>
+            <FaqList items={hub.answers.items} openAll />
+          </div>
+        </section>
+      )}
 
       <section className="section hub-group" aria-labelledby="hub-items-title">
         <div className="container">
