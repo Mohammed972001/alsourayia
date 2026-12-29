@@ -49,6 +49,7 @@ export function llmsShort(): string {
     ...hubs.map((h) => `- [${h.h1}](${absoluteUrl(`/products/category/${h.slug}`)})`),
     ...guides.map((g) => `- [${g.heading}](${absoluteUrl(`/guides/${g.slug}`)})`),
     `- [الأسعار: سعر المتر لكل صنف](${absoluteUrl("/prices")})`,
+    `- [Parquet flooring in Riyadh, in English](${absoluteUrl("/en/parquet-flooring-riyadh")})`,
     `- [الكتالوجات](${absoluteUrl("/catalogs")})`,
     `- [الأسئلة الشائعة](${absoluteUrl("/faq")})`,
     `- [تواصل وزيارة](${absoluteUrl("/contact")})`,

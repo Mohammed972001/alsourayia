@@ -11,6 +11,7 @@ import { guidesForHub } from "@/content/guides";
 import { collections, hubs, productsIn } from "@/content/products";
 import { shopLine } from "@/content/site";
 import { whatsappHref } from "@/lib/contact";
+import { languagePair } from "@/lib/languages";
 import { absoluteUrl, breadcrumbNode, faqNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
 
 // The two category hubs that keep their live URLs (/products/category/parquet, /products/category/rubber-flooring).
@@ -59,6 +60,7 @@ export default async function HubPage({ params }: PageProps<"/products/category/
           <Icon name="sample" size={20} />
           <span>اطلب عينة مجانية</span>
         </a>
+        {languagePair(path) && <Link className="text-link" href={languagePair(path)!.en} hrefLang="en" lang="en">Read in English</Link>}
       </PageHero>
 
       {hub.answers && (

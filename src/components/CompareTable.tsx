@@ -1,5 +1,7 @@
+type Props = { caption?: string; columns: string[]; rows: { label: string; values: string[] }[]; corner?: string };
+
 /** A plain comparison table: the first column names the row, one column per product. All text is in the HTML. */
-export function CompareTable({ caption, columns, rows }: { caption?: string; columns: string[]; rows: { label: string; values: string[] }[] }) {
+export function CompareTable({ caption, columns, rows, corner = "وجه المقارنة" }: Props) {
   return (
     <div className="ctable" data-reveal>
       <table>
@@ -7,7 +9,7 @@ export function CompareTable({ caption, columns, rows }: { caption?: string; col
         <thead>
           <tr>
             <th scope="col">
-              <span className="visually-hidden">وجه المقارنة</span>
+              <span className="visually-hidden">{corner}</span>
             </th>
             {columns.map((c) => (
               <th key={c} scope="col">
