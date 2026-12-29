@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...hubs.map((h) => ({ path: `/products/category/${h.slug}`, priority: 0.9 })),
     ...products.map((p) => ({ path: `/products/${p.slug}`, priority: 0.8, lastModified: PRICE_TITLES })),
     { path: "/prices", priority: 0.8, lastModified: "2026-11-21" },
+    { path: "/en/parquet-flooring-riyadh", priority: 0.7, lastModified: "2026-12-29" },
     // The index lists every guide, so it changes whenever one is added.
     { path: "/guides", priority: 0.5, lastModified: latestGuide },
     ...guides.map((g) => ({ path: `/guides/${g.slug}`, priority: 0.6, lastModified: guideDate(g.updatedAt) })),
