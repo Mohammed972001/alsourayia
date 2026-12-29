@@ -4,8 +4,7 @@ import { FaqList } from "@/components/Faq";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { getProduct, products } from "@/content/products";
-import { site } from "@/content/site";
-import { displayPhone } from "@/lib/contact";
+import { shopLine, site } from "@/content/site";
 import { breadcrumbNode, faqNode, graph, pageMetadata, webPageNode } from "@/lib/seo";
 
 const title = "اسعار الموكيت والباركيه في الرياض - سعر المتر لكل صنف | موكيت ومفروشات السريع";
@@ -54,7 +53,8 @@ export default function PricesPage() {
         trail={trail}
         eyebrow="الأسعار"
         title="أسعار الموكيت والباركيه والأرضيات في الرياض"
-        lead={`سعر المتر المربع الذي يبدأ منه كل صنف في محلنا بحراج بن قاسم. السعر النهائي حسب الموديل والكمية، ونؤكده لك بعد القياس. للطلب من ${site.name}: ${displayPhone(site.phone)}.`}
+        lead="سعر المتر المربع الذي يبدأ منه كل صنف في محلنا بحراج بن قاسم. السعر النهائي حسب الموديل والكمية، ونؤكده لك بعد القياس."
+        note={shopLine()}
       />
       <section className="section" aria-labelledby="prices-table-title">
         <div className="container">

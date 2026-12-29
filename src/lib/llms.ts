@@ -1,7 +1,7 @@
 import { guides } from "@/content/guides";
 import { home } from "@/content/home";
 import { collections, hubs, products as allProducts, productsIn } from "@/content/products";
-import { fullAddress, legalLine, site } from "@/content/site";
+import { fullAddress, legalLine, shopLine, site } from "@/content/site";
 import type { CollectionId } from "@/content/types";
 import { displayPhone } from "./contact";
 import { absoluteUrl } from "./seo";
@@ -39,6 +39,8 @@ export function llmsShort(): string {
     "",
     `> ${site.about}`,
     "",
+    shopLine(),
+    "",
     "## بيانات المحل",
     ...facts(),
     ...groups,
@@ -74,6 +76,8 @@ export function llmsFull(): string {
     `# ${site.name} — النسخة الكاملة`,
     "",
     `> ${site.about}`,
+    "",
+    shopLine(),
     "",
     "## بيانات المحل",
     ...facts(),

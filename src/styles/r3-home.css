@@ -191,6 +191,14 @@
   animation: hm-fade 0.8s var(--ease-out) both 0.8s;
 }
 
+/* The shop's name, number and establishment, in plain text under the facts. */
+.hm-hero__shop {
+  max-width: 36rem;
+  color: var(--text-inverse-muted);
+  font-size: var(--size-xs);
+  animation: hm-fade 0.8s var(--ease-out) both 0.8s;
+}
+
 .hm-hero__facts li::before {
   content: "";
   display: inline-block;

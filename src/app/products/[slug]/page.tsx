@@ -17,12 +17,17 @@ import Link from "next/link";
 import { guidesForProduct } from "@/content/guides";
 import { home } from "@/content/home";
 import { collections, getProduct, productBySlug, products, rooms } from "@/content/products";
-import { site } from "@/content/site";
+import { shopLine, site } from "@/content/site";
+import type { CollectionId } from "@/content/types";
 import { floorTextures, roomCompare } from "@/content/textures";
 import { telHref, whatsappHref } from "@/lib/contact";
 import { breadcrumbNode, faqNode, graph, pageMetadata, productNode, webPageNode } from "@/lib/seo";
 
 export const dynamicParams = false;
+
+// The lines this site leads (the user, 2026-12-28): carpet (mosque, office, home) and parquet (wood, SPC, vinyl roll).
+// Their pages show the shop's name, own number and establishment right under the opening answer.
+const SHOP_LINE = new Set<CollectionId>(["carpet", "parquet"]);
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -88,6 +93,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
             <p className="pdp-hero__lead" data-reveal>
               {p.summary}
             </p>
+            {SHOP_LINE.has(p.collection) && (
+              <p className="pdp-hero__shop" data-reveal>
+                {shopLine()}
+              </p>
+            )}
             {p.priceFrom !== null && (
               <p className="pdp-hero__price" data-reveal>
                 <span>يبدأ من</span>
