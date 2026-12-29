@@ -21,6 +21,8 @@ export const site = {
   postalCode: "12685",
   street: "مخرج ٢٢ حراج بن قاسم القديم، سوق العرب الدولي",
   district: "حي المنفوحة",
+  /** The same place in English, for the pages under /en. */
+  addressEn: "Exit 22, old Haraj bin Qasim, Al-Manfuhah, Riyadh",
   /** Short form for strips and taglines. */
   area: "حراج بن قاسم",
   geo: { lat: 24.596556, lng: 46.730583 },
@@ -76,4 +78,9 @@ export const mainPhoneText = site.phone.replace(/^\+966/, "0");
  */
 export function shopLine(): string {
   return `${site.name}، جوال ${mainPhoneText}، تابع ل${site.legalName}، ومحله في ${fullAddress}.`;
+}
+
+/** The same line for the English pages; the Arabic names stay as registered. */
+export function shopLineEn(): string {
+  return `${site.nameEn} (${site.name}), mobile ${mainPhoneText}, part of ${site.legalName}, shop at ${site.addressEn}.`;
 }

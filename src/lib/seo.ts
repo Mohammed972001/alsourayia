@@ -3,26 +3,31 @@ import media from "@/content/media.json";
 import { products } from "@/content/products";
 import { fullAddress, site, siteLive, siteUrl } from "@/content/site";
 import type { Product } from "@/content/types";
+import { languagePair } from "./languages";
 
 export const absoluteUrl = (path: string) => `${siteUrl}${path === "/" ? "/" : path}`;
 
-type PageMeta = { title: string; description: string; path: string; image?: string; absoluteTitle?: boolean };
+type PageMeta = { title: string; description: string; path: string; image?: string; absoluteTitle?: boolean; lang?: "ar" | "en" };
 
-/** Metadata for one page (constitution I): unique title and description, canonical, Open Graph. */
-export function pageMetadata({ title, description, path, image = "mosque-12", absoluteTitle = true }: PageMeta): Metadata {
+/**
+ * Metadata for one page (constitution I): unique title and description, canonical, Open Graph. A page with a twin in
+ * the other language (src/lib/languages.ts) also gets the hreflang pair, with the Arabic page as the default.
+ */
+export function pageMetadata({ title, description, path, image = "mosque-12", absoluteTitle = true, lang = "ar" }: PageMeta): Metadata {
   const entry = (media as Record<string, { width: number; height: number; widths: number[] }>)[image];
   const ogWidth = entry ? (entry.widths.includes(1200) ? 1200 : entry.widths.at(-1)!) : 1200;
   const ogImage = entry ? `/media/${image}-${ogWidth}.webp` : undefined;
   const url = absoluteUrl(path);
+  const pair = languagePair(path);
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(pair ? { languages: { ar: absoluteUrl(pair.ar), en: absoluteUrl(pair.en), "x-default": absoluteUrl(pair.ar) } } : {}) },
     robots: siteLive ? { index: true, follow: true } : { index: false, follow: false },
     openGraph: {
       type: "website",
-      locale: "ar_SA",
-      siteName: site.name,
+      locale: lang === "en" ? "en_US" : "ar_SA",
+      siteName: lang === "en" ? site.nameEn : site.name,
       url,
       title,
       description,
@@ -157,14 +162,14 @@ export function faqNode(faq: readonly { q: string; a: string }[]) {
   };
 }
 
-export function webPageNode(path: string, name: string, description: string, type = "WebPage") {
+export function webPageNode(path: string, name: string, description: string, type = "WebPage", inLanguage = "ar-SA") {
   return {
     "@type": type,
     "@id": `${absoluteUrl(path)}#webpage`,
     url: absoluteUrl(path),
     name,
     description,
-    inLanguage: "ar-SA",
+    inLanguage,
     isPartOf: { "@id": SITE_ID },
     about: { "@id": STORE_ID },
   };
