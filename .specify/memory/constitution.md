@@ -39,6 +39,9 @@ widens the page sideways.
 ### V. Arabic first, RTL native, accessible
 `lang="ar" dir="rtl"`, logical properties, Arabic alt text for meaningful images, AA contrast measured by
 `npm run tokens` (fails below target), visible focus, touch targets ≥ 44 px.
+Amended 2026-12-29 (owner, 2026-12-28: «ركز علي الانجليزي»): English pages may live under `/en/`. The document stays
+`lang="ar" dir="rtl"`; an English page wraps its own content in `lang="en" dir="ltr"` and is paired with its Arabic
+twin by hreflang (`src/lib/languages.ts`). Arabic stays the default language, and the Arabic pages keep their text.
 
 ### VI. Tracking never breaks
 WhatsApp and call taps fire `contact_click` + the Ads conversion through the delegated tracker; the ad-source
